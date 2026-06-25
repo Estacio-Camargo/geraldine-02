@@ -1,0 +1,71 @@
+#app {
+    display: none; /* Escondido por padrão, será mostrado após login */
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 90px auto;
+    grid-template-areas: "header header"
+        "aside wrapper"
+        "aside wrapper";
+    min-height: 100vh;
+}
+
+.app-header {
+    grid-area: header;
+    background-color: white;
+   
+   
+}
+
+.sidebar {
+    grid-area: aside;
+    
+    padding: 10px;
+}
+
+/* .app-section {
+    grid-area: section;
+    background-color: #7B7388;
+    padding: 10px;
+}
+
+.app-main {
+    grid-area: main;
+    background-color: #F5F6FA;
+    padding: 10px;
+    min-height: 100vh;
+    
+} */
+
+
+.wrapper {
+
+    grid-area: wrapper;
+    
+    overflow-y: auto;
+    max-height: calc(100vh - 90px);
+}
+
+main {
+    background-color: #F5F6FA;
+    min-height: 100vh;
+}
+
+.app-section {
+    background-color: #7C7589;
+    height:  300px;
+}
+
+
+@media (max-width: 768px) {
+    #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: 90px  auto;
+        grid-template-areas:
+            "header"
+           "wrapper"
+            "aside";
+    }
+
+    .app-section  {
+       height:  200px;
+    }
+}
